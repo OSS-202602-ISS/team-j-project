@@ -1,33 +1,24 @@
-# \<PROJECT NAME - fill this in\>
+# Student Assignment Deadline Tracker
 
-> One sentence: what does your tool do, and for whom?
-> Example: "Reads a server check list and reports which items need attention."
+> A command-line tool that helps university students identify overdue assignments using predefined overdue scores.
 
-**Team \<letter\>** · \<GitHub usernames\> · Track: **A only** / **A + B** (keep one)
-
-This repository was made for your team from the course template. Everything
-marked `TODO` or `<...>` is yours to replace.
-
----
+**Team J** · rupeshsherpa, Bipinnep12, gireepuzan-pro · Track: **A only**
 
 ## 1. What this tool does
 
-Every project in this course has the same three parts - **input → one processing step → output**:
+The application reads student assignment records, filters them using a configurable minimum score, and displays the results.
 
-| Stage | In this template | In your project |
+| Stage | In this template | In our project |
 |---|---|---|
-| Input | `data/sample_input.csv` + `config.yaml` | \<what your tool reads\> |
-| Process | `src/process.py` (two functions) | \<the one thing your tool decides or calculates\> |
-| Output | table in the terminal, optional Excel file | \<what your user gets back\> |
+| Input | CSV file + config.yaml | Assignment records from data/assignments.csv and settings from config.yaml |
+| Process | src/process.py | Filter records by minimum score and calculate count, highest score and average |
+| Output | Terminal table, optional Excel file | Overdue assignment table, summary statistics and optional Excel export |
+
+The score represents predefined days overdue. Completed and upcoming assignments in the sample dataset have a score of zero.
 
 ## 2. Run it
 
-**Windows (lab PC): use a cmd terminal.** PowerShell can block `activate` with a
-red error. In VS Code: **Terminal › New Terminal**. In the terminal panel, click
-the arrow next to **+** and choose **Command Prompt**. The prompt must not start
-with `PS`. Does it start with `PS`? Type `cmd` and press Enter.
-
-Type these in cmd:
+**Windows (lab PC): use a cmd terminal.**
 
 ```bat
 python -m venv .venv
@@ -36,8 +27,7 @@ pip install -r requirements.txt
 python -m src.main
 ```
 
-After `.venv\Scripts\activate`, the prompt starts with `(.venv)`. Activate
-`.venv` in every new terminal. A new terminal starts with `.venv` not active.
+After activating the virtual environment, the terminal prompt starts with `(.venv)`.
 
 **macOS / Linux:**
 
@@ -51,88 +41,124 @@ python -m src.main
 The same run with every option:
 
 ```bash
-python -m src.main --input data/sample_input.csv --config config.yaml --excel output/results.xlsx
+python -m src.main --input data/assignments.csv --config config.yaml --excel output/results.xlsx
 ```
 
-Right after you clone this repository, the run stops with a message. The message says that the blanks
-are not filled in yet. This is expected. See section 3.
+### Example output
 
-To use a secret (an API key, for example), copy `env.example` to a file named
-`.env`, put the real value there, and read it with `python-dotenv`. `.env` is
-git-ignored; never commit it. See the `python-dotenv` recipe card.
+Using the sample assignment records dated December 3, 2026:
+
+| Name | Score |
+|---|---:|
+| Chapter 11 Assignment | 7 |
+| Arduino Project | 1 |
+| IPv6 Lab | 9 |
+
+```text
+3 record(s) kept - average 5.7, highest Ipv6 Lab
+```
+
+### Configuration
+
+The `config.yaml` file contains:
+
+```yaml
+title: "Student Assignment Deadline Tracker"
+min_score: 1
+```
+
+Change `min_score` to adjust the filtering threshold.
+
+No API keys or external accounts are required to run this application.
 
 ## 3. Your two blanks
 
-Open [`src/process.py`](src/process.py). Two functions raise `NotImplementedError`:
+Both required functions in [src/process.py](src/process.py) have been implemented.
 
-1. `filter_records(records, min_score)` - keep the records worth reporting
-2. `summarize(records)` - count, highest, average
+1. `filter_records(records, min_score)` - returns records with scores greater than or equal to the configured minimum score.
+2. `summarize(records)` - calculates the number of filtered records, the highest-scoring record and the average score.
 
-The tests in [`tests/test_process.py`](tests/test_process.py) are the
-specification. Run them:
+Run the automated tests:
 
 ```bat
 python -m pytest
 ```
 
-The first run shows `2 failed, 1 passed`. Your goal: `3 passed`.
+Verified result on December 3, 2026:
 
-Nothing else in the template has to change for track A. When both functions are
-done, `python -m src.main` prints a table and the summary line.
+```text
+3 passed in 0.02s
+```
+
+Six manual test cases were also executed. Five passed and one failed because missing input files produce an unhandled exception.
+
+See [docs/manual-test-table.md](docs/manual-test-table.md) for detailed results.
 
 ## 4. Difficulty tracks
 
-- **Track A (required for every team)** - a small tool built with whitelist
-  libraries. Fill the two blanks. Use your own input file and config. Rename
-  things to match your topic. This is a complete project.
-- **Track B (challenge, optional)** - Track A plus one extension of your own
-  tool. For example: a second output format, one more whitelist library that the
-  template does not use (`requests` for an API step), input validation with
-  clear error messages, or a second processing rule with its own tests.
+- **Track A (required): Completed core implementation.** Both processing functions are implemented, the project uses its own assignment dataset and configuration, and the application runs successfully.
+- **Track B (optional): Not implemented.** Automatic deadline calculations, additional filtering rules and advanced input validation are outside the current scope.
+
+### Known limitations
+
+- Overdue scores must be updated manually.
+- Deadline dates are not automatically evaluated.
+- Upcoming assignments are not displayed.
+- Filtering relies on scores rather than directly evaluating completion status.
+- Missing input files produce a Python traceback.
 
 ## 5. Repository map
 
-```
-config.yaml            settings your tool reads at start-up
-data/                  sample input (replace with your own)
-src/main.py            the one command that runs the tool
-src/io_utils.py        input/output helpers - already written for you
-src/process.py         >>> your two blanks <<<
-tests/test_process.py  the bundled pytest example
-docs/project-plan.md   required: topic, scope, roles, schedule
-docs/manual-test-table.md  required: what you ran and what happened
-THIRD_PARTY.md         required: the open source you used, and its licenses
-AI_USAGE.md            required if you used AI (you almost certainly did)
-CONTRIBUTING.md        how this team works: branches, commits, reviews
+```text
+config.yaml                Application settings
+data/assignments.csv       Assignment dataset
+src/main.py                Application entry point
+src/io_utils.py            Input and output helpers
+src/process.py             Filtering and summary functions
+tests/test_process.py      Automated tests
+docs/project-plan.md       Project scope, roles and schedule
+docs/manual-test-table.md  Manual execution results
+THIRD_PARTY.md             Third-party libraries and licenses
+AI_USAGE.md                AI usage documentation
+CONTRIBUTING.md            Team contribution rules
+requirements.txt           Project dependencies
+LICENSE                    Project license
 ```
 
 ## 6. Team rules (from the syllabus)
 
-- **No direct pushes to `main`.** `main` is protected. GitHub rejects a direct
-  push to `main`. Work on a branch `feature/<name>-<task>`. Open a pull request.
-  One teammate approves it. This teammate is not the author of the pull request.
-  (GitHub does not let you approve your own pull request.) Then the author
-  clicks **Merge pull request**. See `CONTRIBUTING.md`.
-- **You must be able to explain every line you submit**, including lines an AI
-  wrote. Log AI use in `AI_USAGE.md`.
-- **No secrets, personal data, or internal school material** in this repository.
+- **No direct pushes to main.** Work on a feature branch, create a pull request, receive teammate approval and then merge.
+- **Every team member must understand the submitted code**, including code suggested by AI.
+- Record meaningful AI usage in `AI_USAGE.md`.
+- Do not commit secrets, personal data or internal school material.
+
+### Team members
+
+| GitHub username | Role | Contribution |
+|---|---|---|
+| rupeshsherpa | PM / Developer | Project planning, filtering and summary functions, integration testing |
+| Bipinnep12 | Documentation | Assignment CSV preparation and input integration |
+| gireepuzan-pro | Reviewer | Output title and threshold configuration |
 
 ## 7. Stuck?
 
-Ask for help in this order: ① ask AI → ② read the recipe card for the library
-and the course FAQ → ③ ask your team → ④ ask the instructor. A recipe card shows
-the install command, a short example and the one common error for each library.
+Ask for help in this order:
+
+1. Ask AI for explanations.
+2. Read the library recipe cards and course FAQ.
+3. Ask your teammates.
+4. Ask the instructor.
 
 ## 8. Submission checklist
 
-- [ ] Working source code, run with a single command
-- [ ] `README.md` updated - what it does, how to run it, with an example
-- [ ] `LICENSE` - team name and year filled in
-- [ ] `requirements.txt` - pinned versions
-- [ ] `THIRD_PARTY.md` - every library you used, with its license
-- [ ] `AI_USAGE.md` - if you used AI
-- [ ] `docs/project-plan.md`
-- [ ] `docs/manual-test-table.md` - execution results
-- [ ] 3+ issues, 3+ team pull requests, 1+ pull request per person
-- [ ] 1+ round of peer review among teammates
-- [ ] `python -m pytest` passes
+- [x] Working source code, run with a single command
+- [x] README.md updated with purpose, instructions and example
+- [x] LICENSE - team name and year filled in
+- [x] requirements.txt - pinned versions verified
+- [x] THIRD_PARTY.md - directly declared libraries and licenses documented
+- [x] AI_USAGE.md - meaningful AI usage recorded
+- [x] docs/project-plan.md updated
+- [x] docs/manual-test-table.md - execution results recorded
+- [x] 3+ issues, 3+ team pull requests, 1+ pull request per person
+- [x] 1+ round of peer review among teammates
+- [x] python -m pytest passes
