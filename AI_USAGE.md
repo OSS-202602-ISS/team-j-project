@@ -18,6 +18,7 @@ Add one row per meaningful use. Keep it honest and short.
 | 2026-12-03 | Rupesh | ChatGPT | Dependencies and license documentation | Checked installed versions and removed unused requests dependency |
 | 2026-12-03 | Rupesh | ChatGPT | Prepare AI usage log | Documented AI assistance throughout the project |
 | 2026-12-03 | Rupesh | ChatGPT | Address instructor feedback and restore the empty CSV test fixture | Created the header-only CSV file, verified the empty-input behavior and ran all three automated tests successfully |
+| 2026-12-03 | Rupesh | ChatGPT | Improve terminal column labels based on instructor feedback | Changed Name to Assignment and Score to Days overdue, preserved processing logic and verified all three tests passed |
 
 ## The rule you are graded on
 
