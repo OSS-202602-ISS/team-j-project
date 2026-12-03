@@ -17,7 +17,7 @@ this file:
 ## 1. The tool
 
 - **Name**: Student Assignment Deadline Tracker
-- **One sentence**: A tool that reads student assignment records and displays upcoming and overdue assignments to help university students manage their deadlines.
+- **One sentence**: A tool that reads student assignment records and displays overdue assignments to help university students manage their deadlines.
 - **Category**: management
 - **Track**: A only
   - A = required for every team: a small tool built with whitelist libraries (fill the two blanks)
@@ -27,20 +27,23 @@ this file:
 
 | | Our project |
 |---|---|
-| **Input** | A CSV file containing subjects, assignments, deadlines and completion status. |
-| **Processing step** | Filter incomplete assignments that are overdue or due within seven days. |
-| **Output** | A formatted terminal table showing assignments that need attention. |
+| **Input** | A CSV file containing subjects, assignment names, deadlines, completion status and predefined overdue scores. |
+| **Processing step** | Filter assignment records with scores of at least 1 and calculate the count, highest score and average score. |
+| **Output** | A formatted terminal table showing overdue assignments and a summary of their scores. |
 
 **Definition of done**: one run command, one input, one output result.
 Anything beyond that is track B, not the baseline.
+
+The original scope included upcoming assignments. For Track A, the implemented scope was simplified to overdue assignment filtering using predefined scores. Automatic deadline calculations are outside the current scope.
 
 ## 3. Open source we plan to use
 
 | Library | Why we need it | On the whitelist? |
 |---|---|---|
-| pandas | Read and filter assignment data from a CSV file. | yes |
+| pandas | Read assignment data from a CSV file. | yes |
 | rich | Display assignment results in a formatted terminal table. | yes |
-| python-dateutil | Parse assignment deadlines and compare dates. | yes |
+
+The originally planned python-dateutil library is not directly used for deadline calculations in the current implementation.
 
 One row for each library. For example: `| pandas | reads servers.csv | yes |`
 
@@ -57,7 +60,7 @@ this table.
 | PM | @rupeshsherpa |
 | Developer | @rupeshsherpa |
 | Documentation | @Bipinnep12 |
-| Reviewer | @giripujan-pro |
+| Reviewer | @gireepuzan-pro |
 
 ## 5. Schedule
 
@@ -66,10 +69,11 @@ this table.
 | 11 | Repository set up, plan written, 3 issues opened, first feature branch |
 | 12 | Core feature works end to end (the two blanks are filled) |
 | 13 | Peer review, error handling, documentation complete, tests pass |
-| Final submission | Final tag, "My contribution" written, peer evaluation done |
+| Final submission | Complete required submission documents, individual contribution reports and peer evaluation according to course instructions |
 
 ## 6. Risks
 
 | What could go wrong | What we will do about it |
 |---|---|
-| Our input file has missing or invalid assignment deadlines. | Validate the required columns and deadline values before processing. |
+| Input contains incorrect or outdated overdue scores. | Check and update the CSV scores before running the application. |
+| Required CSV columns are missing or invalid. | Check the input file structure and document current validation limitations. |
